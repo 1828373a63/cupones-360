@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CUPONES 360 · Elegí tus apps</title>
+<meta name="claude:search" content="Página para elegir tus apps y tiendas favoritas de Argentina y ver sus promociones y descuentos reales, cada una con un enlace a la página oficial donde se usa. Se puede buscar, filtrar por tipo y ver la vigencia. Diseño oscuro/claro violeta y azul. Parecido a un agregador de cupones; lee páginas oficiales el 16/12/2026.">
+<style>
+:root{--bg:#0b0a14;--bg2:#14122a;--card:#1b1838;--tx:#f1efff;--mu:#a29fc9;--pr:#8b5cf6;--ac:#3b82f6;--ok:#34d399;--wa:#fbbf24;--er:#f87171;--bd:#2a2750;--g:linear-gradient(135deg,#8b5cf6,#3b82f6)}
+@media (prefers-color-scheme:light){:root{--bg:#f5f4ff;--bg2:#fff;--card:#fff;--tx:#14122a;--mu:#5d5a85;--bd:#dedbf5;--ok:#059669;--wa:#b45309;--er:#dc2626}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bg2);border-bottom:1px solid var(--bd);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+.w{max-width:860px;margin:0 auto}
+.logo{font-weight:800;font-size:20px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:19px;margin:6px 0 2px}.mu{color:var(--mu);font-size:13px}
+main{max-width:860px;margin:0 auto;padding:14px 16px 40px}
+h2{font-size:16px;margin:20px 0 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px;user-select:none}
+.chip.on{background:var(--g);border-color:transparent;color:#fff;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:13px}
+input[type=search],select{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 13px;outline:none}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.app{margin-top:22px}
+.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ah b{font-size:17px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;gap:12px}
+.bd{flex:0 0 74px;height:74px;border-radius:14px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1.1;padding:4px}
+.bd.s{font-size:13px}
+.c{min-width:0;flex:1}.c b{display:block}
+.tag{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12px;margin:5px 5px 0 0;background:rgba(139,92,246,.18);color:var(--pr)}
+.tag.o{background:rgba(52,211,153,.16);color:var(--ok)}.tag.w{background:rgba(251,191,36,.16);color:var(--wa)}.tag.e{background:rgba(248,113,113,.16);color:var(--er)}
+.go{display:inline-block;margin-top:9px;background:var(--g);color:#fff;text-decoration:none;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px}
+.ol{color:var(--pr);font-size:13px;text-decoration:none}
+.empty{background:var(--card);border:1px dashed var(--bd);border-radius:14px;padding:14px;color:var(--mu);font-size:13.5px}
+.note{background:rgba(251,191,36,.12);color:var(--wa);border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0}
+footer{max-width:860px;margin:0 auto;padding:0 16px 30px;color:var(--mu);font-size:12.5px}
+</style>
+
+<header><div class="w"><div class="logo">CUPONES 360</div><h1>Elegí tus apps y mirá todas sus promociones</h1><div class="mu">Cada promoción lleva a su página oficial para usarla.</div></div></header>
+<main>
+  <h2>1 · Elegí tus apps</h2>
+  <div class="chips" id="apps"></div>
+  <div class="row"><button class="btn" id="all">Todas</button><button class="btn" id="none">Ninguna</button></div>
+  <h2>2 · Buscá y filtrá</h2>
+  <input type="search" id="q" placeholder="🔍 Ej: jueves, cuotas, envío, McCombo, 20%">
+  <div class="f"><select id="kind"><option value="">Todos los tipos</option><option value="desc">Descuentos</option><option value="cuotas">Cuotas sin interés</option><option value="envio">Envío gratis</option><option value="otro">Combos, regalos y otros</option></select>
+  <select id="vig"><option value="">Cualquier vigencia</option><option value="fecha">Solo con fecha confirmada</option></select></div>
+  <div class="note">Datos leídos de páginas oficiales el 16/12/2026. No se actualizan solos: confirmá vigencia, topes y exclusiones en el enlace antes de usar.</div>
+  <div id="out"></div>
+</main>
+<footer>Las promociones sin fecha figuran como «Vigencia: ver en la página» porque la página oficial no mostró un plazo. Las apps sin promociones cargadas solo ofrecen el enlace a su sección de promociones. Personal y Mostaza todavía no tienen un enlace oficial verificado.</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+var T=new Date();T.setHours(0,0,0,0);
+function pd(x){if(!x)return null;var p=x.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function fd(d){return d.toLocaleDateString('es-AR',{day:'2-digit',month:'short',year:'numeric'})}
+// App: nombre, enlace oficial de promociones (null = sin enlace verificado)
+var APPS=[
+["Mercado Libre","https://www.mercadolibre.com.ar/ofertas/cuponera"],
+["Mercado Pago","https://promociones.mercadopago.com.ar/"],
+["PedidosYa","https://www.pedidosya.com.ar/"],
+["Rappi","https://www.rappi.com.ar/promociones"],
+["Uber Eats","https://www.ubereats.com/ar/promo"],
+["McDonald's","https://mop.mcdonalds.com.ar/promociones"],
+["Burger King","https://www.burgerking.com.ar/es/rewards/offers"],
+["Mostaza",null],
+["Carrefour","https://www.carrefour.com.ar/promociones"],
+["Coto","https://www.cotodigital.com.ar/sitios/cdigi/descuentos"],
+["Día","https://www.supermercadosdia.com.ar/medios-de-pago-y-promociones/"],
+["ChangoMás","https://www.masonline.com.ar/promociones"],
+["Personal",null],
+["Claro","https://www.claro.com.ar/personas/internet-wifi-telefonia-tv/todo-en-claro"],
+["Movistar","https://www.movistar.com.ar/promociones"],
+["Grido","https://grido.com.ar/"],
+["Farmacity", "https://www.farmacity.com/farmacity/promociones"],
+["Naranja X", "https://www.naranjax.com/navidad"],
+["MODO", "https://www.modo.com.ar/promos"],
+["Ualá", "https://www.uala.com.ar/promociones/cabify"],
+["Banco Nación", "https://www.bna.com.ar/personas/CuentaNacion"],
+["Cuenta DNI", "https://www.bancoprovincia.com.ar/Noticias/MasNoticias/cuenta-dni-cierra-2026-con-beneficios-especiales-para-el-segmento-joven-y-ahorros-en-subte-y-colectivos-3389"],
+["Frávega", "https://www.fravega.com/e/promociones/"],
+["Jumbo / Disco / Vea", "https://www.jumbo.com.ar/descuentos-del-dia?type=por-dia&day=2"],
+["YPF", "https://serviclub.ypf.com/rewards"],
+["Despegar", "https://www.despegar.com.ar/informacion/cuotas"],
+["Cinemark", "https://www.cinemark.com.ar/promociones"],
+["Musimundo", "https://www.musimundo.com/"]
+];
+// app, tipo, insignia, título, detalle, desde, hasta, enlace
+var CF="https://www.carrefour.com.ar/descuentos-bancarios",CFO="https://instore.carrefour.com.ar/folletos",CT="https://www.coto.com.ar/terminos-descuentos",CH="https://www.masonline.com.ar/promociones-bancarias",CL="https://www.claro.com.ar/personas/planes-prepago-pospago/terminos-condiciones-prepago",MC="https://mop.mcdonalds.com.ar/promociones",BK="https://www.burgerking.com.ar/es/";
+var P=[
+["Carrefour","desc","15%","15% con Tarjeta de Crédito Carrefour Banco","En toda la compra del Súper, sin tope. Hipermercados y Carrefour Market (sin Market Paraná). Solo consumo familiar.","2026-12-10","2026-12-17","https://www.carrefour.com.ar/promociones"],
+["Carrefour","desc","20%","20% los jueves con Cuenta Digital de Carrefour Banco","Compras online en carrefour.com.ar y la app. Tope de devolución $10.000. Excluye carnicería, frutas, verduras, electro, bazar, textil y otros.","2026-12-01","2026-12-31",CF],
+["Carrefour","desc","10%","10% sábados y domingos con Cuenta Digital de Carrefour Banco","Válido en tiendas Carrefour Maxi de todo el país.","2026-12-01","2026-12-31",CF],
+["Carrefour","desc","20%","20% los jueves con Tarjeta de Crédito Carrefour Banco","Tope de reintegro $10.000.","2026-12-01","2026-12-31",CFO],
+["Carrefour","desc","10%","10% para beneficiarios de ANSES o mayores de 60","Lunes, martes y miércoles. Tope de devolución $35.000.","2026-12-01","2026-12-31",CFO],
+["Coto","desc","25%","25% los lunes con tarjetas de crédito","Compras presenciales en sucursales de CABA, Buenos Aires, Neuquén, Mendoza, Entre Ríos y Santa Fe.","2026-12-01","2026-12-31",CT],
+["Coto","desc","20%","20% los lunes con Visa y Mastercard ICBC","Compras online. Crédito en un solo pago y Visa débito ICBC.","2026-12-01","2026-12-31",CT],
+["Coto","desc","25%","25% de reintegro con tarjetas de crédito y débito","Jueves 3 y 17 de diciembre. Revisá las sucursales válidas en el enlace.","2026-12-03","2026-12-17","https://www.cotodigital.com.ar/sitios/cdigi/terminos-descuentos"],
+["Coto","desc","Hasta 30%","Ofertas Mágicas en Coto Digital","Hasta 30% OFF y hasta 12 cuotas sin interés en Smart TV y otras categorías de electro y hogar, en productos seleccionados.",null,null,"https://www.coto.com.ar/noches-magicas/digital.html"],
+["ChangoMás","desc","30%","30% los miércoles 23 y 30 de diciembre con Visa","Tarjetas de débito y crédito Visa. Tope $25.000 por cliente.","2026-12-23","2026-12-30",CH],
+["ChangoMás","desc","10%","10% todos los días con todos los medios de pago","Tope $12.000 por transacción. No acumulable con otras promociones. Aplican exclusiones.",null,null,CH],
+["Mercado Pago","cuotas","3 cuotas","Hasta 3 cuotas sin interés pagando con QR","Compras desde $150.000 con QR de Mercado Pago (tarjeta de crédito de Mercado Pago).",null,null,"https://www.mercadopago.com.ar/"],
+["McDonald's","desc","30%","30% OFF McCombo Big Mac + Cajita Feliz","Promoción del menú de pedidos online.",null,null,MC],
+["McDonald's","otro","2x1","2x1 en Papas Tasty Bacon","Promoción del menú de pedidos online.",null,null,MC],
+["McDonald's","desc","50%","50% en McCombo mediano Grand Tasty Doble","Promoción del menú de pedidos online.",null,null,MC],
+["McDonald's","desc","30%","30% en McCombo Doble Cuarto de Libra","Promoción del menú de pedidos online.",null,null,MC],
+["Burger King","desc","30%","Combo BBQ Bacon XL Regular 30% OFF","Pedido por la app MiBK o la web.",null,null,BK],
+["Burger King","desc","50%","Combo Stacker Doble 50% OFF","Cupón de la app MiBK.",null,null,"https://burgerking.com.ar/es/menu/picker-5dd5ed48-db9e-4f67-a6c8-2af898994782"],
+["Burger King","otro","Regalo","Calendario de Adviento: una sorpresa por día","Hay que descargar la app MiBK para participar.",null,null,BK],
+["Uber Eats","envio","Envío $0","Envío sin costo en restaurantes seleccionados","Además hay códigos de invitación para amigos. Cambia según tu zona.",null,null,"https://www.ubereats.com/ar/promo"],
+["Claro","otro","2 GB","2 GB de regalo + Noches Libres + 500 MB para redes","Con recargas prepago desde $9.000, por 30 días. Noches Libres: 500 MB por noche de 22 a 06 h.","2026-12-01","2026-12-31",CL],
+["Claro","otro","WhatsApp","WhatsApp gratis con recargas prepago","Recargas de $2.000 a $2.500: 5 días. De $3.000 a $4.000: 7 días. Desde $5.000: 30 días.","2026-12-01","2026-12-31",CL],
+["Claro","desc","70% OFF","70% OFF por 5 meses en Wi-Fi por fibra + 1 mes gratis","Además desde 50% OFF por 6 meses en el plan de celular. Plan de celular de 2 GB o más.",null,null,"https://www.claro.com.ar/personas/internet-wifi-telefonia-tv/todo-en-claro"],
+["Claro","desc","20%","20% OFF pagando en 1 pago y envío gratis","Tienda Claro: envío gratis a todo el país en compras mayores a $200.000.",null,null,"https://tienda.claro.com.ar/plp/descuentos-y-promociones"],
+["Movistar","otro","Fibra","Fibra 600 megas al precio de 300","Instalación bonificada y primer mes de regalo. La página dice «se termina esta promo».",null,null,"https://ofertas.movistar.com.ar/productos-y-servicios/internet/"],
+["Grido","otro","Club Grido","Club Grido: sumá puntos y canjeá beneficios","Programa de puntos de las heladerías Grido. Cómo sumar, canjear y qué beneficios hay figura en su página oficial.",null,null,"https://grido.com.ar/"],
+["Farmacity", "envio", "Envío gratis", "Envío gratis desde $85.000 y hasta 6 cuotas sin interés", "Compras online. Cuotas en productos seleccionados. Retiro del pedido en 24 h. Los descuentos por producto cambian a diario: mirá la página.", null, null, "https://www.farmacity.com/farmacity/promociones"],
+["Naranja X", "desc", "30%", "30% + 9 cuotas sin interés en indumentaria y shoppings", "Con tarjeta de crédito Naranja X, comercios adheridos. Tope de reintegro $30.000 por compra.", "2026-12-18", "2026-12-25", "https://www.naranjax.com/navidad"],
+["Naranja X", "desc", "30%", "30% + 12 cuotas sin interés en indumentaria deportiva", "Con tarjeta de crédito Naranja X. Tope de reintegro $30.000 por compra.", "2026-12-18", "2026-12-25", "https://www.naranjax.com/navidad"],
+["Naranja X", "cuotas", "18 cuotas", "Hasta 18 cuotas sin interés en electro y tecnología", "Rubro electro y tecnología, comercios adheridos.", "2026-12-17", "2026-12-31", "https://www.naranjax.com/navidad"],
+["MODO", "desc", "20%", "20% de reintegro en Jumbo", "Pagando con MODO. Condiciones y topes en la página.", null, "2027-03-28", "https://www.modo.com.ar/promos"],
+["MODO", "desc", "25%", "25% de reintegro en Coto", "Pagando con MODO. Condiciones y topes en la página.", null, "2027-02-28", "https://www.modo.com.ar/promos"],
+["MODO", "desc", "20%", "20% de reintegro en Disco", "Pagando con MODO. Los viernes y sábados con compras desde $100.000, según las bases de la promo.", null, "2027-03-31", "https://www.modo.com.ar/promos"],
+["MODO", "desc", "20%", "20% de reintegro en ChangoMás", "Pagando con MODO. Condiciones en la página.", null, "2027-03-31", "https://www.modo.com.ar/promos"],
+["MODO", "desc", "20%", "20% de reintegro en DIA", "Pagando con MODO. Condiciones en la página.", null, "2027-03-28", "https://www.modo.com.ar/promos"],
+["MODO", "desc", "50%", "50% de reintegro en Transporte", "Pagando con MODO. Condiciones en la página.", null, "2027-01-31", "https://www.modo.com.ar/promos"],
+["Ualá", "desc", "50%", "50% en tus primeros 5 viajes en Cabify", "Cupón 5MASTER, pagando con tarjeta Mastercard Ualá. Para usuarios nuevos de Cabify. Tope $4.000 por viaje.", "2026-06-24", "2026-12-31", "https://www.uala.com.ar/promociones/cabify"],
+["Ualá", "desc", "20%", "20% en SportClub (Plan Plus y Plan Total mensual)", "Cupón Sport-Uala1 con tarjetas Ualá. Online, al hacerte socio.", "2026-04-01", "2027-07-31", "https://www.uala.com.ar/promociones/sportclub"],
+["Ualá", "desc", "20%", "20% extra en cursos de Coderhouse", "Cupón GRACIASUALA con tarjetas Ualá. Sin tope.", null, "2027-06-30", "https://www.uala.com.ar/promociones/coderhouse"],
+["Banco Nación", "desc", "20%", "20% en farmacias + 6 cuotas sin interés", "Beneficio de Cuenta Nación Ágil, según lo que informa el banco. Fechas y topes en la página.", null, null, "https://www.bna.com.ar/personas/CuentaNacion"],
+["Banco Nación", "desc", "30%", "30% en supermercados los miércoles (un pago)", "Beneficio de Cuenta Nación Estilo, según lo que informa el banco.", null, null, "https://www.bna.com.ar/personas/CuentaNacion"],
+["Cuenta DNI", "otro", "Diciembre", "Descuentos de diciembre en Cuenta DNI", "El banco informa que en diciembre siguen los descuentos en comercios de cercanía, supermercados, transporte, ferias, universidades y gastronomía. Porcentajes y topes: ver la nota.", null, null, "https://www.bancoprovincia.com.ar/Noticias/MasNoticias/cuenta-dni-cierra-2026-con-beneficios-especiales-para-el-segmento-joven-y-ahorros-en-subte-y-colectivos-3389"],
+["Frávega", "cuotas", "12 cuotas", "Hasta 12 cuotas sin interés con MODO", "Compras en Frávega. Financiación ofrecida por los bancos adheridos.", "2026-12-01", "2026-12-31", "https://www.fravega.com/e/promociones/"],
+["Frávega", "cuotas", "12 cuotas", "Hasta 12 cuotas sin interés con Visa y Amex de Galicia", "Cartera de consumo masivo, compras en el país.", "2026-12-01", "2026-12-31", "https://www.fravega.com/e/promociones/"],
+["Jumbo / Disco / Vea", "desc", "20%", "20% pagando con MODO los martes y jueves", "Compras desde $100.000. Con débito adherido o crédito en 1 cuota. Se puede programar envío o retiro.", "2026-06-01", "2026-12-31", "https://www.jumbo.com.ar/descuentos-del-dia?type=por-dia&day=2"],
+["Jumbo / Disco / Vea", "desc", "30%", "30% con Naranja X los martes", "Tarjeta de crédito Naranja X o débito Visa Naranja X, martes de noviembre y diciembre 2026, o hasta agotar 80.000 reintegros.", "2026-11-01", "2026-12-31", "https://www.jumbo.com.ar/descuentos-del-dia?type=por-dia&day=2"],
+["Jumbo / Disco / Vea", "cuotas", "3 cuotas", "3 cuotas sin interés en productos seleccionados", "Con tarjetas de crédito Visa y Mastercard bancarias, en locales y web.", "2026-01-01", "2026-12-31", "https://www.jumbo.com.ar/descuentos-del-dia?type=por-dia&day=2"],
+["YPF", "desc", "10%", "10% pagando con la App YPF (martes 15%)", "De miércoles a lunes 10%, los martes 15%, según la página de la App YPF. Sin fecha de vigencia publicada.", null, null, "https://edicion.ypf.com/productosyservicios/APP-YPF/Paginas/home.html"],
+["Despegar", "desc", "25%", "Hasta 25% OFF en hoteles Karisma (cupón KARISMAOFF26)", "Paquetes y hoteles en el Caribe. Tope de descuento US$ 300.", null, "2026-12-31", "https://www.despegar.com.ar/ofertas-viajes/alojamientosparatodos"],
+["Despegar", "desc", "15%", "Hasta 15% OFF en Iberostar (cupón IBEROFF26)", "Paquetes y hoteles en Caribe y Brasil. Tope de descuento US$ 200.", null, "2026-12-31", "https://www.despegar.com.ar/informacion/cuotas"],
+["Cinemark", "otro", "Aviso", "Sin promociones hasta el 21/12 para AVENGERS: DOOMSDAY", "Aviso del sitio: la película no admite promociones hasta esa fecha. Las promos con bancos y billeteras están en su página, sin vigencia publicada.", "2026-12-16", "2026-12-21", "https://www.cinemark.com.ar/promociones"]
+];
+var KEY="c360_apps_v1",sel;
+try{sel=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){sel=null}
+if(!Array.isArray(sel))sel=APPS.map(function(a){return a[0]});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
+function drawApps(){
+  var n={};P.forEach(function(p){n[p[0]]=(n[p[0]]||0)+1});
+  $('#apps').innerHTML=APPS.map(function(a){return '<div class="chip'+(sel.indexOf(a[0])>-1?' on':'')+'" data-a="'+esc(a[0])+'">'+esc(a[0])+(n[a[0]]?' · '+n[a[0]]:'')+'</div>'}).join('');
+}
+function state(p){var s=pd(p[5]),e=pd(p[6]);if(!e)return{k:'u'};if(e<T)return{k:'x'};if(s&&s>T)return{k:'p',s:s,e:e};var d=Math.round((e-T)/864e5);return{k:'a',e:e,d:d}}
+function draw(){
+  var q=norm($('#q').value.trim()),kind=$('#kind').value,vig=$('#vig').value,html='',any=false;
+  APPS.forEach(function(a){
+    if(sel.indexOf(a[0])<0)return;
+    var list=P.filter(function(p){
+      if(p[0]!==a[0])return false;var st=state(p);if(st.k==='x')return false;
+      if(kind&&p[1]!==kind)return false;if(vig==='fecha'&&st.k==='u')return false;
+      return !q||norm([p[2],p[3],p[4],p[0]].join(' ')).indexOf(q)>-1});
+    if((q||kind||vig)&&!list.length)return;
+    any=true;
+    html+='<section class="app"><div class="ah"><b>'+esc(a[0])+'</b>'+(a[1]?'<a class="ol" href="'+esc(a[1])+'" target="_blank" rel="noopener">Ver todas en su página oficial ↗</a>':'<span class="mu">Sin enlace oficial verificado</span>')+'</div>';
+    if(!list.length)html+='<div class="empty">Todavía no cargué promociones puntuales de '+esc(a[0])+'.'+(a[1]?' Usá el enlace de arriba para ver las vigentes.':'')+'</div>';
+    list.forEach(function(p){
+      var st=state(p),tag;
+      if(st.k==='a')tag='<span class="tag o">Vigente hasta '+fd(st.e)+'</span>'+(st.d<=2?'<span class="tag e">'+(st.d===0?'Vence hoy':'Vence en '+st.d+' d')+'</span>':'');
+      else if(st.k==='p')tag='<span class="tag">Empieza el '+fd(st.s)+'</span>';
+      else tag='<span class="tag w">Vigencia: ver en la página</span>';
+      var long=p[2].length>6;
+      html+='<div class="card"><div class="bd'+(long?' s':'')+'">'+esc(p[2])+'</div><div class="c"><b>'+esc(p[3])+'</b><div class="mu">'+esc(p[4])+'</div>'+tag+'<br><a class="go" href="'+esc(p[7])+'" target="_blank" rel="noopener">Ir a la promoción ↗</a></div></div>';
+    });
+    html+='</section>';
+  });
+  if(!sel.length)html='<div class="empty">Elegí al menos una app arriba.</div>';
+  else if(!any)html='<div class="empty">No hay promociones con esos filtros. Probá quitar alguno.</div>';
+  $('#out').innerHTML=html;
+}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.chip');
+  if(c){var a=c.dataset.a,i=sel.indexOf(a);if(i>-1)sel.splice(i,1);else sel.push(a);save();drawApps();draw();return}
+  if(e.target.id==='all'){sel=APPS.map(function(a){return a[0]});save();drawApps();draw()}
+  if(e.target.id==='none'){sel=[];save();drawApps();draw()}
+});
+['q'].forEach(function(i){$('#'+i).addEventListener('input',draw)});
+['kind','vig'].forEach(function(i){$('#'+i).addEventListener('change',draw)});
+drawApps();draw();
+})();
+</script>
+</body>
+</html>
