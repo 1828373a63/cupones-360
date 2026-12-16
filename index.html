@@ -154,6 +154,7 @@ var P=[
 ["Cinemark", "otro", "Aviso", "Sin promociones hasta el 21/12 para AVENGERS: DOOMSDAY", "Aviso del sitio: la película no admite promociones hasta esa fecha. Las promos con bancos y billeteras están en su página, sin vigencia publicada.", "2026-12-16", "2026-12-21", "https://www.cinemark.com.ar/promociones"]
 ];
 var KEY="c360_apps_v1",sel;
+var CHECKED=null;
 try{sel=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){sel=null}
 if(!Array.isArray(sel))sel=APPS.map(function(a){return a[0]});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
@@ -179,6 +180,7 @@ function draw(){
       if(st.k==='a')tag='<span class="tag o">Vigente hasta '+fd(st.e)+'</span>'+(st.d<=2?'<span class="tag e">'+(st.d===0?'Vence hoy':'Vence en '+st.d+' d')+'</span>':'');
       else if(st.k==='p')tag='<span class="tag">Empieza el '+fd(st.s)+'</span>';
       else tag='<span class="tag w">Vigencia: ver en la página</span>';
+      if(p[8]===false)tag+='<span class="tag e">Enlace no responde</span>';
       var long=p[2].length>6;
       html+='<div class="card"><div class="bd'+(long?' s':'')+'">'+esc(p[2])+'</div><div class="c"><b>'+esc(p[3])+'</b><div class="mu">'+esc(p[4])+'</div>'+tag+'<br><a class="go" href="'+esc(p[7])+'" target="_blank" rel="noopener">Ir a la promoción ↗</a></div></div>';
     });
@@ -197,6 +199,14 @@ document.addEventListener('click',function(e){
 ['q'].forEach(function(i){$('#'+i).addEventListener('input',draw)});
 ['kind','vig'].forEach(function(i){$('#'+i).addEventListener('change',draw)});
 drawApps();draw();
+
+fetch('data.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!d.apps||!d.promos)return;
+  APPS=d.apps;P=d.promos;
+  var n=$('.note');
+  if(d.checked){var c=new Date(d.checked);n.textContent='Promociones leídas de páginas oficiales el 16/12/2026. Los enlaces se revisan solos cada 24 h (última revisión: '+c.toLocaleString('es-AR')+'). Las promos vencidas se ocultan solas. Confirmá vigencia, topes y exclusiones en el enlace antes de usar.'}
+  drawApps();draw();
+}).catch(function(){});
 })();
 </script>
 </body>
